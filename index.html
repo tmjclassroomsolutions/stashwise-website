@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>StashWise — Build Better Money Habits.</title>
   <meta name="description" content="StashWise is a local-first personal finance workspace for Windows Desktop and Android. Track accounts, credit cards, loans, budgets, and net worth with optional Google Drive sync.">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -12,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: light dark;
       --sw-bg: #FFFFFF;
       --sw-surface: #F8FAFC;
       --sw-border: #E2E8F0;
@@ -187,11 +189,15 @@
       background-color: var(--sw-accent-soft);
     }
 
-    /* Centered Compact Hero */
+    /* Hero + Direct Download */
     .hero {
-      padding: 44px 0 36px;
+      padding: 48px 0 44px;
       border-bottom: 1px solid var(--sw-border);
+    }
+
+    .hero-head {
       text-align: center;
+      margin-bottom: 32px;
     }
 
     .eyebrow {
@@ -205,7 +211,7 @@
     }
 
     .hero h1 {
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       font-size: clamp(2rem, 4vw, 2.85rem);
       line-height: 1.15;
       letter-spacing: -0.025em;
@@ -214,49 +220,16 @@
     }
 
     .hero p.lead {
-      margin: 0 auto 24px;
+      margin: 0 auto 12px;
       font-size: 1rem;
       color: var(--sw-muted);
-      max-width: 620px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      max-width: 640px;
     }
 
     .release-meta-line {
       font-size: 0.8125rem;
       color: var(--sw-muted);
       font-variant-numeric: tabular-nums;
-    }
-
-    /* Direct Download Hub */
-    .section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--sw-border);
-    }
-
-    .section-header {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .section-header h2 {
-      margin: 0 0 6px;
-      font-size: 1.375rem;
-      letter-spacing: -0.02em;
-      color: var(--sw-heading);
-    }
-
-    .section-header p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--sw-muted);
     }
 
     .download-grid {
@@ -275,12 +248,6 @@
       border: 1px solid var(--sw-border);
       border-radius: var(--sw-radius);
       background-color: var(--sw-surface);
-      color: inherit;
-    }
-
-    .download-tile-main {
-      display: block;
-      text-decoration: none;
       color: inherit;
     }
 
@@ -392,7 +359,30 @@
       display: block;
     }
 
-    /* Hairline Feature Grid */
+    /* Value Sections */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--sw-border);
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--sw-heading);
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--sw-muted);
+    }
+
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -401,7 +391,7 @@
     }
 
     .feature-cell {
-      padding: 22px;
+      padding: 24px;
       border-right: 1px solid var(--sw-border);
       border-bottom: 1px solid var(--sw-border);
     }
@@ -418,10 +408,75 @@
       color: var(--sw-muted);
     }
 
+    /* Pillars Strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-item {
+      padding: 20px;
+      border: 1px solid var(--sw-border);
+      border-radius: var(--sw-radius);
+      background-color: var(--sw-surface);
+    }
+
+    .pillar-num {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sw-accent);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.975rem;
+      color: var(--sw-heading);
+    }
+
+    .pillar-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--sw-muted);
+    }
+
+    /* Call to Action */
+    .cta-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--sw-border);
+      text-align: center;
+      background-color: var(--sw-surface);
+    }
+
+    .cta-section h2 {
+      margin: 0 0 10px;
+      font-size: 1.625rem;
+      letter-spacing: -0.02em;
+      color: var(--sw-heading);
+    }
+
+    .cta-section p {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: 0.95rem;
+      color: var(--sw-muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
     /* Footer */
     footer {
       padding: 28px 0;
-      background-color: var(--sw-surface);
+      background-color: var(--sw-bg);
       font-size: 0.8125rem;
       color: var(--sw-muted);
     }
@@ -436,7 +491,8 @@
 
     @media (max-width: 768px) {
       .download-grid,
-      .feature-grid {
+      .feature-grid,
+      .pillars-grid {
         grid-template-columns: 1fr;
       }
 
@@ -459,58 +515,26 @@
         <span>StashWise</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#download" class="nav-link">Downloads</a>
         <a href="#features" class="nav-link">Features</a>
-        <a
-          id="navQuickDownload"
-          href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.0_x64-setup.exe"
-          download="StashWise_2.2.0_x64-setup.exe"
-          class="btn-primary"
-        >
-          Download Latest
-        </a>
+        <a href="#why" class="nav-link">Why StashWise</a>
+        <a href="#download" class="btn-primary">Get StashWise</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="download">
       <div class="container">
-        <span class="eyebrow">Your Financial Pulse</span>
-        <h1>Build Better Money Habits.</h1>
-        <p class="lead">
-          StashWise is a fast, local-first personal finance workspace for Windows Desktop and Android.
-          Track cash &amp; bank accounts, credit cards, loans, budgets, and true net worth with optional Google Drive sync.
-        </p>
-        <div class="hero-actions">
-          <a
-            id="heroDownloadWin"
-            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.0_x64-setup.exe"
-            download="StashWise_2.2.0_x64-setup.exe"
-            class="btn-primary"
-          >
-            Download for Windows
-          </a>
-          <a
-            id="heroDownloadApk"
-            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-arm64-v8a-release.apk"
-            download="app-arm64-v8a-release.apk"
-            class="btn-secondary"
-          >
-            Download Android APK
-          </a>
-        </div>
-        <div class="release-meta-line" id="releaseMetaLine">
-          Latest release: <strong id="latestVersionLabel">v2.2.0</strong> &middot; Direct installer download (no redirects)
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="download">
-      <div class="container">
-        <div class="section-header">
-          <h2>Direct Download</h2>
-          <p>Downloads the latest verified release file directly for your device.</p>
+        <div class="hero-head">
+          <span class="eyebrow">Your Financial Pulse</span>
+          <h1>Build Better Money Habits.</h1>
+          <p class="lead">
+            A fast, private personal finance workspace for Windows Desktop and Android.
+            Track bank accounts, credit cards, loans, budgets, and true net worth—100% offline with optional Google Drive sync.
+          </p>
+          <div class="release-meta-line">
+            Latest release: <strong id="latestVersionLabel">v2.2.0</strong> &middot; Free &amp; direct download (no redirects)
+          </div>
         </div>
 
         <div class="download-grid">
@@ -520,7 +544,7 @@
                 <span class="download-tile-title">Windows Desktop (.exe)</span>
                 <span class="download-tag" id="tagWin">v2.2.0</span>
               </div>
-              <p class="download-tile-desc">Windows 10 &amp; Windows 11 (64-bit) &middot; Tauri + Local SQLite Engine</p>
+              <p class="download-tile-desc">Windows 10 &amp; Windows 11 (64-bit) &middot; Native SQLite + Silent Updates</p>
             </div>
             <div class="download-tile-actions">
               <div class="download-primary-row">
@@ -531,7 +555,7 @@
                   download="StashWise_2.2.0_x64-setup.exe"
                   class="btn-primary"
                 >
-                  Download .exe
+                  Download for Windows
                 </a>
               </div>
               <div class="abi-row">
@@ -555,7 +579,7 @@
                 <span class="download-tag" id="tagApk">v2.2.0</span>
               </div>
               <p class="download-tile-desc" id="apkDetectedHint">
-                Android 8.0+ &middot; Auto-matched to your device architecture
+                Android 8.0+ &middot; Matched for arm64-v8a (all ABIs below)
               </p>
             </div>
             <div class="download-tile-actions">
@@ -567,7 +591,7 @@
                   download="app-arm64-v8a-release.apk"
                   class="btn-primary"
                 >
-                  Download APK
+                  Download Android APK
                 </a>
               </div>
               <div class="abi-row">
@@ -613,23 +637,87 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-header">
-          <h2>Built for Real-World Cash Flow</h2>
-          <p>Data Sovereignty &bull; Atomic Engines &bull; Build Better Money Habits</p>
+          <h2>Everything You Need to See Your True Finances</h2>
+          <p>Built around real-world cash flow, credit cards, and debt payoff—with zero spreadsheets required.</p>
         </div>
 
         <div class="feature-grid">
           <div class="feature-cell">
+            <h3>Cash, Bank &amp; E-Wallet Accounts</h3>
+            <p>Organize GCash, Maya, GoTyme, MariBank, BPI, BDO, UnionBank, and more with automatic institution colors and instant balance drilldowns.</p>
+          </div>
+          <div class="feature-cell">
+            <h3>Credit Cards &amp; Statement Alerts</h3>
+            <p>Track credit limits, utilization, and statement due dates. Pay cards with balanced transfers so your spending totals stay accurate.</p>
+          </div>
+          <div class="feature-cell">
+            <h3>Loans &amp; Installment Payoff</h3>
+            <p>Monitor principal, remaining balance, installment counts, and monthly due reminders that clear automatically once paid.</p>
+          </div>
+          <div class="feature-cell">
             <h3>True Net Worth Accounting</h3>
-            <p>Balances liquid assets against credit card debt and active loans without inflating income or expense totals on transfers.</p>
+            <p>Calculates real net worth by subtracting credit card debt and active loans from your liquid assets—never double-counting transfers.</p>
           </div>
           <div class="feature-cell">
-            <h3>100% Local-First SQLite</h3>
-            <p>Your ledger, accounts, budgets, and goals stay on your device with optional Google Drive sync across Desktop and Android.</p>
+            <h3>Budgets, Goals &amp; Recurring Bills</h3>
+            <p>Set monthly category limits, fund dedicated savings goals, and forecast upcoming recurring bills before they hit your wallet.</p>
           </div>
           <div class="feature-cell">
-            <h3>Due-Date &amp; Statement Alerts</h3>
-            <p>Tracks upcoming credit card and loan due dates automatically and clears reminders once a payment is recorded for the cycle.</p>
+            <h3>Statements, Exports &amp; PIN Lock</h3>
+            <p>Generate clean A4 PDF statements, export CSV/JSON backups anytime, and protect your vault with a 6-digit PIN or phone biometrics.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why People Switch to StashWise</h2>
+          <p>Data Sovereignty &bull; Atomic Engines &bull; Build Better Money Habits</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <span class="pillar-num">01 / YOUR DATA STAYS YOURS</span>
+            <h3>100% Local-First Privacy</h3>
+            <p>Your ledger lives in a local SQLite database on your PC and phone. No third-party servers, no ad trackers, and no bank logins required.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02 / DESKTOP + ANDROID SYNC</span>
+            <h3>Optional Google Drive Sync</h3>
+            <p>Link your own Google Drive to merge transactions, accounts, and receipts seamlessly between Windows Desktop and Android.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03 / ZERO SUBSCRIPTIONS</span>
+            <h3>Free Forever, No Ads</h3>
+            <p>Every feature—accounts, credit cards, loans, budgets, PDF statements, and Drive sync—is unlocked from day one with zero paywalls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="cta">
+      <div class="container">
+        <h2>Start Building Better Money Habits Today</h2>
+        <p>Download StashWise for Windows or Android in seconds—your private financial vault is ready offline right after install.</p>
+        <div class="cta-actions">
+          <a
+            id="ctaDownloadWin"
+            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.0_x64-setup.exe"
+            download="StashWise_2.2.0_x64-setup.exe"
+            class="btn-primary"
+          >
+            Download for Windows
+          </a>
+          <a
+            id="ctaDownloadApk"
+            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-arm64-v8a-release.apk"
+            download="app-arm64-v8a-release.apk"
+            class="btn-secondary"
+          >
+            Download Android APK
+          </a>
         </div>
       </div>
     </section>
@@ -662,11 +750,10 @@
       }
 
       [
-        'navQuickDownload',
-        'heroDownloadWin',
-        'heroDownloadApk',
         'btnDownloadWin',
         'btnDownloadApk',
+        'ctaDownloadWin',
+        'ctaDownloadApk',
         'linkWinMsi',
         'apkArm64',
         'apkArmv7',
@@ -750,8 +837,7 @@
 
           if (winExe) {
             bindDirectDownload(document.getElementById('btnDownloadWin'), winExe.browser_download_url, winExe.name);
-            bindDirectDownload(document.getElementById('heroDownloadWin'), winExe.browser_download_url, winExe.name);
-            bindDirectDownload(document.getElementById('navQuickDownload'), winExe.browser_download_url, winExe.name);
+            bindDirectDownload(document.getElementById('ctaDownloadWin'), winExe.browser_download_url, winExe.name);
             const tagWin = document.getElementById('tagWin');
             const metaWin = document.getElementById('metaWin');
             if (tagWin) tagWin.textContent = tag;
@@ -780,7 +866,7 @@
 
           if (primaryApk) {
             bindDirectDownload(document.getElementById('btnDownloadApk'), primaryApk.browser_download_url, primaryApk.name);
-            bindDirectDownload(document.getElementById('heroDownloadApk'), primaryApk.browser_download_url, primaryApk.name);
+            bindDirectDownload(document.getElementById('ctaDownloadApk'), primaryApk.browser_download_url, primaryApk.name);
             const tagApk = document.getElementById('tagApk');
             const metaApk = document.getElementById('metaApk');
             const hintApk = document.getElementById('apkDetectedHint');
