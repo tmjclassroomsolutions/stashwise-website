@@ -94,10 +94,27 @@
     }
 
     .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
+      height: 28px;
+      width: auto;
       object-fit: contain;
+    }
+
+    .brand-logo-dark {
+      display: block;
+    }
+
+    .brand-logo-light {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .brand-logo-dark {
+        display: none;
+      }
+
+      .brand-logo-light {
+        display: block;
+      }
     }
 
     .nav-links {
@@ -133,7 +150,7 @@
       border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -170,10 +187,11 @@
       background-color: var(--sw-accent-soft);
     }
 
-    /* Hero */
+    /* Centered Compact Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 44px 0 36px;
       border-bottom: 1px solid var(--sw-border);
+      text-align: center;
     }
 
     .eyebrow {
@@ -183,12 +201,12 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--sw-accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 auto 14px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
       line-height: 1.15;
       letter-spacing: -0.025em;
       color: var(--sw-heading);
@@ -196,18 +214,19 @@
     }
 
     .hero p.lead {
-      margin: 0 0 28px;
-      font-size: 1.05rem;
+      margin: 0 auto 24px;
+      font-size: 1rem;
       color: var(--sw-muted);
-      max-width: 640px;
+      max-width: 620px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .release-meta-line {
@@ -218,24 +237,25 @@
 
     /* Direct Download Hub */
     .section {
-      padding: 56px 0;
+      padding: 40px 0;
       border-bottom: 1px solid var(--sw-border);
     }
 
     .section-header {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      text-align: center;
     }
 
     .section-header h2 {
       margin: 0 0 6px;
-      font-size: 1.5rem;
+      font-size: 1.375rem;
       letter-spacing: -0.02em;
       color: var(--sw-heading);
     }
 
     .section-header p {
       margin: 0;
-      font-size: 0.9375rem;
+      font-size: 0.9rem;
       color: var(--sw-muted);
     }
 
@@ -243,38 +263,35 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+      align-items: stretch;
     }
 
     .download-tile {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       padding: 20px;
       border: 1px solid var(--sw-border);
       border-radius: var(--sw-radius);
       background-color: var(--sw-surface);
-      text-decoration: none;
       color: inherit;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .download-tile:hover {
-      border-color: var(--sw-accent);
-      background-color: var(--sw-accent-soft);
+    .download-tile-main {
+      display: block;
+      text-decoration: none;
+      color: inherit;
     }
 
     .download-tile-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
     .download-tile-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--sw-heading);
@@ -292,29 +309,71 @@
       font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .download-tile-desc {
       margin: 6px 0 0;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: var(--sw-muted);
     }
 
-    .download-tile-footer {
+    .download-tile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--sw-border);
+    }
+
+    .download-primary-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--sw-border);
-      font-size: 0.8125rem;
+      flex-wrap: wrap;
+    }
+
+    .download-file-meta {
+      font-size: 0.8rem;
       color: var(--sw-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .download-cta-text {
-      font-weight: 600;
+    .abi-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .abi-label {
+      font-size: 0.75rem;
+      color: var(--sw-muted);
+      margin-right: 2px;
+    }
+
+    .abi-link {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: var(--sw-radius-sm);
+      border: 1px solid var(--sw-border);
+      background-color: var(--sw-bg);
+      color: var(--sw-text);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .abi-link:hover,
+    .abi-link.active {
+      border-color: var(--sw-accent);
       color: var(--sw-accent);
+      background-color: var(--sw-accent-soft);
     }
 
     .download-notice {
@@ -342,26 +401,26 @@
     }
 
     .feature-cell {
-      padding: 24px;
+      padding: 22px;
       border-right: 1px solid var(--sw-border);
       border-bottom: 1px solid var(--sw-border);
     }
 
     .feature-cell h3 {
       margin: 0 0 8px;
-      font-size: 1rem;
+      font-size: 0.975rem;
       color: var(--sw-heading);
     }
 
     .feature-cell p {
       margin: 0;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: var(--sw-muted);
     }
 
     /* Footer */
     footer {
-      padding: 32px 0;
+      padding: 28px 0;
       background-color: var(--sw-surface);
       font-size: 0.8125rem;
       color: var(--sw-muted);
@@ -384,6 +443,10 @@
       .nav-links a.nav-link {
         display: none;
       }
+
+      .hero {
+        padding: 32px 0 28px;
+      }
     }
   </style>
 </head>
@@ -391,8 +454,8 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        <img src="app_icon.png" alt="StashWise logo">
-        <span>StashWise</span>
+        <img src="logo_dark.png" alt="StashWise" class="brand-logo-dark">
+        <img src="logo_white.png" alt="StashWise" class="brand-logo-light">
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#download" class="nav-link">Downloads</a>
@@ -416,7 +479,7 @@
         <h1>Build Better Money Habits.</h1>
         <p class="lead">
           StashWise is a fast, local-first personal finance workspace for Windows Desktop and Android.
-          Track cash &amp; bank accounts, credit cards, loans, budgets, and true net worth with optional encrypted Google Drive sync.
+          Track cash &amp; bank accounts, credit cards, loans, budgets, and true net worth with optional Google Drive sync.
         </p>
         <div class="hero-actions">
           <a
@@ -446,16 +509,11 @@
       <div class="container">
         <div class="section-header">
           <h2>Direct Download</h2>
-          <p>Click your platform below to download the latest verified release file directly.</p>
+          <p>Downloads the latest verified release file directly for your device.</p>
         </div>
 
         <div class="download-grid">
-          <a
-            id="btnDownloadWin"
-            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.1.2_x64-setup.exe"
-            download="StashWise_2.1.2_x64-setup.exe"
-            class="download-tile"
-          >
+          <div class="download-tile">
             <div>
               <div class="download-tile-top">
                 <span class="download-tile-title">Windows Desktop (.exe)</span>
@@ -463,30 +521,86 @@
               </div>
               <p class="download-tile-desc">Windows 10 &amp; Windows 11 (64-bit) &middot; Tauri + Local SQLite Engine</p>
             </div>
-            <div class="download-tile-footer">
-              <span id="metaWin">StashWise_2.1.2_x64-setup.exe</span>
-              <span class="download-cta-text">Direct Download &darr;</span>
+            <div class="download-tile-actions">
+              <div class="download-primary-row">
+                <span class="download-file-meta" id="metaWin">StashWise_2.1.2_x64-setup.exe</span>
+                <a
+                  id="btnDownloadWin"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.1.2_x64-setup.exe"
+                  download="StashWise_2.1.2_x64-setup.exe"
+                  class="btn-primary"
+                >
+                  Download .exe
+                </a>
+              </div>
+              <div class="abi-row">
+                <span class="abi-label">Also available:</span>
+                <a
+                  id="linkWinMsi"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.1.2_x64_en-US.msi"
+                  download="StashWise_2.1.2_x64_en-US.msi"
+                  class="abi-link"
+                >
+                  Windows Installer (.msi)
+                </a>
+              </div>
             </div>
-          </a>
+          </div>
 
-          <a
-            id="btnDownloadApk"
-            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-arm64-v8a-release.apk"
-            download="app-arm64-v8a-release.apk"
-            class="download-tile"
-          >
+          <div class="download-tile">
             <div>
               <div class="download-tile-top">
                 <span class="download-tile-title">Android Mobile (.apk)</span>
                 <span class="download-tag" id="tagApk">v2.1.2</span>
               </div>
-              <p class="download-tile-desc">Android 8.0+ (arm64-v8a) &middot; Offline Vault + Google Drive Sync</p>
+              <p class="download-tile-desc" id="apkDetectedHint">
+                Android 8.0+ &middot; Auto-matched to your device architecture
+              </p>
             </div>
-            <div class="download-tile-footer">
-              <span id="metaApk">app-arm64-v8a-release.apk</span>
-              <span class="download-cta-text">Direct Download &darr;</span>
+            <div class="download-tile-actions">
+              <div class="download-primary-row">
+                <span class="download-file-meta" id="metaApk">app-arm64-v8a-release.apk</span>
+                <a
+                  id="btnDownloadApk"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-arm64-v8a-release.apk"
+                  download="app-arm64-v8a-release.apk"
+                  class="btn-primary"
+                >
+                  Download APK
+                </a>
+              </div>
+              <div class="abi-row">
+                <span class="abi-label">Device ABI:</span>
+                <a
+                  id="apkArm64"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-arm64-v8a-release.apk"
+                  download="app-arm64-v8a-release.apk"
+                  class="abi-link active"
+                  title="64-bit ARM (most modern Android phones)"
+                >
+                  arm64-v8a
+                </a>
+                <a
+                  id="apkArmv7"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-armeabi-v7a-release.apk"
+                  download="app-armeabi-v7a-release.apk"
+                  class="abi-link"
+                  title="32-bit ARM (older Android phones)"
+                >
+                  armeabi-v7a
+                </a>
+                <a
+                  id="apkX86_64"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/app-x86_64-release.apk"
+                  download="app-x86_64-release.apk"
+                  class="abi-link"
+                  title="64-bit x86 (Chromebooks, tablets, emulators)"
+                >
+                  x86_64
+                </a>
+              </div>
             </div>
-          </a>
+          </div>
         </div>
 
         <div class="download-notice" id="downloadNotice" role="status" aria-live="polite">
@@ -546,33 +660,85 @@
         if (notice) notice.classList.add('visible');
       }
 
-      ['navQuickDownload', 'heroDownloadWin', 'heroDownloadApk', 'btnDownloadWin', 'btnDownloadApk'].forEach(
-        (id) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener('click', () => {
-            showNotice(el.getAttribute('download') || 'StashWise installer');
-          });
+      [
+        'navQuickDownload',
+        'heroDownloadWin',
+        'heroDownloadApk',
+        'btnDownloadWin',
+        'btnDownloadApk',
+        'linkWinMsi',
+        'apkArm64',
+        'apkArmv7',
+        'apkX86_64',
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => {
+          showNotice(el.getAttribute('download') || 'StashWise installer');
+        });
+      });
+
+      async function detectAndroidAbi() {
+        const ua = navigator.userAgent || '';
+        if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+          try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness']);
+            const arch = (hints.architecture || '').toLowerCase();
+            const bitness = (hints.bitness || '').toString();
+            if (arch === 'x86' && bitness === '64') return 'x86_64';
+            if (arch === 'arm' && bitness === '32') return 'armeabi-v7a';
+            if (arch === 'arm' && bitness === '64') return 'arm64-v8a';
+          } catch (_) {
+            // Fall back to UA string detection
+          }
         }
-      );
+        if (/x86_64|x64|amd64|wow64/i.test(ua) && /android/i.test(ua)) return 'x86_64';
+        if (/armeabi-v7a|armv7|armv7l/i.test(ua)) return 'armeabi-v7a';
+        if (/arm64|aarch64/i.test(ua)) return 'arm64-v8a';
+        return 'arm64-v8a';
+      }
+
+      function formatSize(bytes) {
+        return bytes ? ` (${(bytes / (1024 * 1024)).toFixed(1)} MB)` : '';
+      }
 
       async function loadLatestRelease() {
+        const preferredAbi = await detectAndroidAbi();
+        const abiIds = {
+          'arm64-v8a': 'apkArm64',
+          'armeabi-v7a': 'apkArmv7',
+          'x86_64': 'apkX86_64',
+        };
+        Object.entries(abiIds).forEach(([abi, id]) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('active', abi === preferredAbi);
+        });
+
         try {
           const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
           if (!res.ok) return;
           const release = await res.json();
-          const tag = release.tag_name || 'v2.1.1';
+          const tag = release.tag_name || 'v2.1.2';
           const cleanVer = tag.replace(/^v/i, '');
           const assets = Array.isArray(release.assets) ? release.assets : [];
 
-          const winAsset =
+          const winExe =
             assets.find((a) => a.name.toLowerCase().endsWith('-setup.exe')) ||
-            assets.find((a) => a.name.toLowerCase().endsWith('.exe')) ||
-            assets.find((a) => a.name.toLowerCase().endsWith('.msi'));
+            assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
+          const winMsi = assets.find((a) => a.name.toLowerCase().endsWith('.msi'));
 
-          const apkAsset =
-            assets.find((a) => a.name.toLowerCase().includes('arm64-v8a') && a.name.toLowerCase().endsWith('.apk')) ||
-            assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
+          const apkByAbi = {
+            'arm64-v8a': assets.find((a) => a.name.toLowerCase().includes('arm64-v8a') && a.name.toLowerCase().endsWith('.apk')),
+            'armeabi-v7a': assets.find((a) => a.name.toLowerCase().includes('armeabi-v7a') && a.name.toLowerCase().endsWith('.apk')),
+            'x86_64': assets.find((a) => a.name.toLowerCase().includes('x86_64') && a.name.toLowerCase().endsWith('.apk')),
+          };
+          const universalApk = assets.find(
+            (a) =>
+              a.name.toLowerCase().endsWith('.apk') &&
+              !a.name.toLowerCase().includes('arm64-v8a') &&
+              !a.name.toLowerCase().includes('armeabi-v7a') &&
+              !a.name.toLowerCase().includes('x86_64')
+          );
 
           const latestLabel = document.getElementById('latestVersionLabel');
           if (latestLabel) latestLabel.textContent = tag;
@@ -580,25 +746,44 @@
           const footerVer = document.getElementById('footerVersion');
           if (footerVer) footerVer.textContent = `Version ${cleanVer}`;
 
-          if (winAsset) {
-            bindDirectDownload(document.getElementById('btnDownloadWin'), winAsset.browser_download_url, winAsset.name);
-            bindDirectDownload(document.getElementById('heroDownloadWin'), winAsset.browser_download_url, winAsset.name);
-            bindDirectDownload(document.getElementById('navQuickDownload'), winAsset.browser_download_url, winAsset.name);
+          if (winExe) {
+            bindDirectDownload(document.getElementById('btnDownloadWin'), winExe.browser_download_url, winExe.name);
+            bindDirectDownload(document.getElementById('heroDownloadWin'), winExe.browser_download_url, winExe.name);
+            bindDirectDownload(document.getElementById('navQuickDownload'), winExe.browser_download_url, winExe.name);
             const tagWin = document.getElementById('tagWin');
             const metaWin = document.getElementById('metaWin');
-            const sizeMb = (winAsset.size / (1024 * 1024)).toFixed(1);
             if (tagWin) tagWin.textContent = tag;
-            if (metaWin) metaWin.textContent = `${winAsset.name} (${sizeMb} MB)`;
+            if (metaWin) metaWin.textContent = `${winExe.name}${formatSize(winExe.size)}`;
           }
 
-          if (apkAsset) {
-            bindDirectDownload(document.getElementById('btnDownloadApk'), apkAsset.browser_download_url, apkAsset.name);
-            bindDirectDownload(document.getElementById('heroDownloadApk'), apkAsset.browser_download_url, apkAsset.name);
+          if (winMsi) {
+            bindDirectDownload(document.getElementById('linkWinMsi'), winMsi.browser_download_url, winMsi.name);
+          }
+
+          Object.entries(abiIds).forEach(([abi, id]) => {
+            const asset = apkByAbi[abi];
+            const el = document.getElementById(id);
+            if (asset && el) {
+              bindDirectDownload(el, asset.browser_download_url, asset.name);
+              el.textContent = `${abi}${formatSize(asset.size)}`;
+            }
+          });
+
+          const primaryApk =
+            apkByAbi[preferredAbi] ||
+            apkByAbi['arm64-v8a'] ||
+            universalApk ||
+            assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
+
+          if (primaryApk) {
+            bindDirectDownload(document.getElementById('btnDownloadApk'), primaryApk.browser_download_url, primaryApk.name);
+            bindDirectDownload(document.getElementById('heroDownloadApk'), primaryApk.browser_download_url, primaryApk.name);
             const tagApk = document.getElementById('tagApk');
             const metaApk = document.getElementById('metaApk');
-            const sizeMb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+            const hintApk = document.getElementById('apkDetectedHint');
             if (tagApk) tagApk.textContent = tag;
-            if (metaApk) metaApk.textContent = `${apkAsset.name} (${sizeMb} MB)`;
+            if (metaApk) metaApk.textContent = `${primaryApk.name}${formatSize(primaryApk.size)}`;
+            if (hintApk) hintApk.textContent = `Android 8.0+ · Matched for ${preferredAbi} (all ABIs below)`;
           }
         } catch (_) {
           // Keep static fallback URLs if offline or rate-limited
