@@ -95,7 +95,7 @@
 
     .brand img {
       height: 28px;
-      width: auto;
+      width: 28px;
       object-fit: contain;
     }
 
@@ -454,8 +454,9 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        <img src="logo_dark.png" alt="StashWise" class="brand-logo-dark">
-        <img src="logo_white.png" alt="StashWise" class="brand-logo-light">
+        <img src="logo_dark.png" alt="StashWise logo" class="brand-logo-dark">
+        <img src="logo_white.png" alt="StashWise logo" class="brand-logo-light">
+        <span>StashWise</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#download" class="nav-link">Downloads</a>
@@ -680,6 +681,8 @@
 
       async function detectAndroidAbi() {
         const ua = navigator.userAgent || '';
+        const isAndroid = /android/i.test(ua);
+        if (!isAndroid) return 'arm64-v8a';
         if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
           try {
             const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness']);
@@ -692,9 +695,8 @@
             // Fall back to UA string detection
           }
         }
-        if (/x86_64|x64|amd64|wow64/i.test(ua) && /android/i.test(ua)) return 'x86_64';
+        if (/x86_64|x64|amd64|wow64/i.test(ua)) return 'x86_64';
         if (/armeabi-v7a|armv7|armv7l/i.test(ua)) return 'armeabi-v7a';
-        if (/arm64|aarch64/i.test(ua)) return 'arm64-v8a';
         return 'arm64-v8a';
       }
 
@@ -765,7 +767,8 @@
             const el = document.getElementById(id);
             if (asset && el) {
               bindDirectDownload(el, asset.browser_download_url, asset.name);
-              el.textContent = `${abi}${formatSize(asset.size)}`;
+              el.textContent = abi;
+              el.title = `${abi}${formatSize(asset.size)}`;
             }
           });
 
