@@ -533,7 +533,7 @@
             Track bank accounts, credit cards, loans, budgets, and true net worth—100% offline with optional Google Drive sync.
           </p>
           <div class="release-meta-line">
-            Latest release: <strong id="latestVersionLabel">v2.2.2</strong> &middot; Free &amp; direct download (no redirects)
+            Latest release: <strong id="latestVersionLabel">v2.2.3</strong> &middot; Free &amp; direct download (no redirects)
           </div>
         </div>
 
@@ -542,17 +542,17 @@
             <div>
               <div class="download-tile-top">
                 <span class="download-tile-title">Windows Desktop (.exe)</span>
-                <span class="download-tag" id="tagWin">v2.2.2</span>
+                <span class="download-tag" id="tagWin">v2.2.3</span>
               </div>
               <p class="download-tile-desc">Windows 10 &amp; Windows 11 (64-bit) &middot; Works Offline + Silent Updates</p>
             </div>
             <div class="download-tile-actions">
               <div class="download-primary-row">
-                <span class="download-file-meta" id="metaWin">StashWise_2.2.2_x64-setup.exe</span>
+                <span class="download-file-meta" id="metaWin">StashWise_2.2.3_x64-setup.exe</span>
                 <a
                   id="btnDownloadWin"
-                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.2_x64-setup.exe"
-                  download="StashWise_2.2.2_x64-setup.exe"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.3_x64-setup.exe"
+                  download="StashWise_2.2.3_x64-setup.exe"
                   class="btn-primary"
                 >
                   Download for Windows
@@ -562,8 +562,8 @@
                 <span class="abi-label">Also available:</span>
                 <a
                   id="linkWinMsi"
-                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.2_x64_en-US.msi"
-                  download="StashWise_2.2.2_x64_en-US.msi"
+                  href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.3_x64_en-US.msi"
+                  download="StashWise_2.2.3_x64_en-US.msi"
                   class="abi-link"
                 >
                   Windows Installer (.msi)
@@ -576,7 +576,7 @@
             <div>
               <div class="download-tile-top">
                 <span class="download-tile-title">Android Mobile (.apk)</span>
-                <span class="download-tag" id="tagApk">v2.2.2</span>
+                <span class="download-tag" id="tagApk">v2.2.3</span>
               </div>
               <p class="download-tile-desc" id="apkDetectedHint">
                 Android 8.0+ &middot; Matched for arm64-v8a (all ABIs below)
@@ -704,8 +704,8 @@
         <div class="cta-actions">
           <a
             id="ctaDownloadWin"
-            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.2_x64-setup.exe"
-            download="StashWise_2.2.2_x64-setup.exe"
+            href="https://github.com/tmjclassroomsolutions/stashwise_official_release/releases/latest/download/StashWise_2.2.3_x64-setup.exe"
+            download="StashWise_2.2.3_x64-setup.exe"
             class="btn-primary"
           >
             Download for Windows
@@ -726,7 +726,7 @@
   <footer>
     <div class="container footer-inner">
       <span>StashWise &mdash; 100% Private &bull; Works Offline &bull; Build Better Money Habits</span>
-      <span id="footerVersion">Version 2.2.2</span>
+      <span id="footerVersion">Version 2.2.3</span>
     </div>
   </footer>
 
@@ -807,7 +807,7 @@
           const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
           if (!res.ok) return;
           const release = await res.json();
-          const tag = release.tag_name || 'v2.2.2';
+          const tag = release.tag_name || 'v2.2.3';
           const cleanVer = tag.replace(/^v/i, '');
           const assets = Array.isArray(release.assets) ? release.assets : [];
 
